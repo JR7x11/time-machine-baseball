@@ -155,17 +155,19 @@ export function openRules(start = "rules") {
 
 document.head.append(el("style", {}, `
   @keyframes tmbFooterBlink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+  .studio-footer .tmb-footer-links .rules-link { padding: 5px 6px !important; font-size: 10px !important; letter-spacing: 0 !important; min-width: 0 !important; white-space: nowrap; }
   @media (prefers-reduced-motion: reduce) { .studio-footer span { animation: none !important; } }
 `));
 
 // Small footer for any screen: the studio tag + a RULES & FAQ link.
 export function studioFooter() {
   return el("div", { className: "studio-footer" },
-    el("div", { style: "display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px" },
+    el("div", { className: "tmb-footer-links", style: "display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px" },
       el("button", { className: "rules-link", type: "button", onclick: () => openRules() }, "RULES & FAQ"),
-      el("span", { ariaHidden: "true", style: "color: #ffff33; text-shadow: 0 0 5px #ffff00" }, "|"),
-      el("button", { className: "rules-link", type: "button", style: "color: #39ff14 !important", onclick: () => openRules("patch") }, "PATCH NOTES"),
       el("span", { ariaHidden: "true", style: "color: #ffff33; text-shadow: 0 0 5px #ffff00; animation: tmbFooterBlink 1s step-end infinite" }, "|"),
-      el("a", { href: "https://buymeacoffee.com/jay_mzerob", target: "_blank", rel: "noopener noreferrer", style: "color: #00c8ff !important; font: inherit; font-size: 12px; text-decoration: none" }, "Buy Me a Coffee")),
+      el("button", { className: "rules-link", type: "button", style: "color: #39ff14 !important", onclick: () => openRules("patch") }, "PATCH NOTES"),
+      el("span", { style: "display: inline-flex; align-items: center; gap: 4px; white-space: nowrap" },
+        el("span", { ariaHidden: "true", style: "color: #ffff33; text-shadow: 0 0 5px #ffff00; animation: tmbFooterBlink 1s step-end infinite" }, "|"),
+        el("a", { href: "https://buymeacoffee.com/jay_mzerob", target: "_blank", rel: "noopener noreferrer", style: "color: #00c8ff !important; font: inherit; font-size: 11px; letter-spacing: 0; text-decoration: none" }, "Buy Me a Coffee"))),
     el("p", { className: "studio-tag", style: "color: #ff69b4 !important" }, `— ${STUDIO} —`));
 }
